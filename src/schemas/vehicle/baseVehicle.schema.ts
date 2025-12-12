@@ -1,8 +1,9 @@
 import { z } from "zod";
+import { MotorSchema } from "./motor.schema";
 
 export const BaseVehicleSchema = z.object({
     type: z.enum(["lkw", "pkw"], { error: "Ungültiger Fahrzeugtyp" }),
-    motor: z.string().min(1, { error: "Motor ist Pflicht" }),
+    motor: MotorSchema,
     kennzeichen: z
         .string()
         .min(1, { message: "Kennzeichen ist Pflicht" })

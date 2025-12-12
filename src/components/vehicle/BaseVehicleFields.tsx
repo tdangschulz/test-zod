@@ -1,5 +1,6 @@
 import { useFormContext } from "react-hook-form";
 import type { Vehicle } from "../../schemas/vehicleUnion.schema";
+import { MotorFields } from "./MotorFields";
 
 export function BaseVehicleFields() {
   const { register, formState: { errors } } = useFormContext<Vehicle>();
@@ -17,7 +18,7 @@ export function BaseVehicleFields() {
 
       <label>
         Motor
-        <input {...register("motor")} />
+        <MotorFields />
         {errors.motor && <p>{errors.motor.message}</p>}
       </label>
 
