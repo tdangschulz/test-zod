@@ -1,7 +1,7 @@
 // src/schemas/vehicle/pkw.schema.ts
 import { z } from "zod";
 import { schemaFor } from "../validationHelper";
-import { BaseVehicleSchema } from "./baseVehicle.schema";
+import { BaseVehicleSchema } from "./vehicle.schema";
 import type { IVehicle, Car } from "../../model/vehicle";
 import { MotorSchema } from "./motor.schema";
 import { requireEngineFieldWhenEquipment } from "./requireEngineValueWhenEquipment";

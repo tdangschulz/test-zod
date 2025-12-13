@@ -1,7 +1,7 @@
 // src/schemas/vehicle/lkw.schema.ts
 import { z } from "zod";
 import { schemaFor } from "../validationHelper";
-import { BaseVehicleSchema } from "./baseVehicle.schema";
+import { BaseVehicleSchema } from "./vehicle.schema";
 import type { IVehicle, Truck } from "../../model/vehicle";
 import { MotorSchema } from "./motor.schema";
 import { requireEngineFieldWhenEquipment } from "./requireEngineValueWhenEquipment";
@@ -9,7 +9,7 @@ import { requireEngineFieldWhenEquipment } from "./requireEngineValueWhenEquipme
 // Nur die Lkw-spezifischen Felder (alles, was NICHT in BaseVehicle ist)
 type TruckExtras = Omit<Truck, keyof IVehicle>;
 
-const LkwExtrasSchema = schemaFor<TruckExtras>()({
+const TruckExtrasSchema = schemaFor<TruckExtras>()({
   type: z.literal("lkw"),
   engine: MotorSchema,
   ladegewicht: z
@@ -20,7 +20,7 @@ const LkwExtrasSchema = schemaFor<TruckExtras>()({
     .min(2, { message: "Mindestens 2 Achsen erforderlich" }),
 });
 
-export const LkwSchema = BaseVehicleSchema.extend(LkwExtrasSchema.shape).superRefine(
+export const TruckSchema = BaseVehicleSchema.extend(TruckExtrasSchema.shape).superRefine(
   (data, ctx) => {
     if (data.ladegewicht > 10000 && data.achsen < 3) {
       ctx.addIssue({
@@ -31,7 +31,3 @@ export const LkwSchema = BaseVehicleSchema.extend(LkwExtrasSchema.shape).superRe
     }
   }
 ).superRefine(requireEngineFieldWhenEquipment);
-
-
-// Optional zusätzlich: sicherstellen, dass das Schema wirklich Lkw validiert:
-export const _LkwSchemaTypecheck = LkwSchema satisfies z.ZodType<Truck>;
