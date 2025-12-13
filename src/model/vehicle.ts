@@ -1,5 +1,5 @@
 // motor.types.ts
-export interface MotorHersteller {
+export interface Manufacturer {
   name: string;
   land: string;
 }
@@ -16,7 +16,6 @@ export interface Engine {
   typ: string;
   powerKw: number;
   hubraumCcm: number;
-  manufacturer: MotorHersteller;
   sensoren: MotorSensor[];
 }
 
@@ -24,6 +23,8 @@ export interface Engine {
 export interface IVehicle {
   type: "lkw" | "pkw" | "trailer";
   licenseplate: string;
+  manufacturer: Manufacturer;
+
 }
 
 export interface Trailer extends IVehicle {

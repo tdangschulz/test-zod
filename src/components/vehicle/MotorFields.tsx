@@ -28,20 +28,6 @@ export function MotorFields() {
         registerOptions={{ valueAsNumber: true }}
       />
 
-      <fieldset style={{ border: "1px solid #ddd", padding: 8, marginTop: 8 }}>
-        <legend>Hersteller</legend>
-
-        <VehicleInput
-          name="engine.manufacturer.name"
-          label="Name"
-        />
-
-        <VehicleInput
-          name="engine.manufacturer.land"
-          label="Land"
-        />
-      </fieldset>
-
      <EngineSensorsTable />
     </fieldset>
   );

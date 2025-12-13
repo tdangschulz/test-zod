@@ -5,10 +5,7 @@ import type { Engine } from "../../model/vehicle";
 
 /* ───────────────── Hersteller ───────────────── */
 
-const HerstellerSchema = schemaFor<Engine["manufacturer"]>()({
-  name: z.string().min(1, { message: "Herstellername ist Pflicht" }),
-  land: z.string().min(1, { message: "Herstellerland ist Pflicht" }),
-});
+
 
 /* ───────────────── Sensor ───────────────── */
 
@@ -33,8 +30,6 @@ export const MotorSchema = schemaFor<Engine>()({
   hubraumCcm: z
     .number()
     .min(100, { message: "Hubraum muss mindestens 100 ccm sein" }),
-
-  manufacturer: HerstellerSchema,
 
   sensoren: z
     .array(SensorSchema)

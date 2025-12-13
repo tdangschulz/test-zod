@@ -6,7 +6,7 @@ export function TrailerFields () {
 
     <VehicleInput
       name="zulGesamtgewichtKg"
-      label="Hubraum (ccm)"
+      label="Zulässiges Gesamtgewicht (kg)"
       type="number"
       registerOptions={{ valueAsNumber: true }}
     />

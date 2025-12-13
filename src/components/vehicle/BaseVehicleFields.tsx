@@ -36,6 +36,20 @@ export function BaseVehicleFields () {
         type="text"
         registerOptions={{ valueAsNumber: true }}
       />
+
+            <fieldset style={{ border: "1px solid #ddd", padding: 8, marginTop: 8 }}>
+        <legend>Hersteller</legend>
+
+        <VehicleInput
+          name="manufacturer.name"
+          label="Name"
+        />
+
+        <VehicleInput
+          name="manufacturer.land"
+          label="Land"
+        />
+      </fieldset>
     </>
   );
 }
