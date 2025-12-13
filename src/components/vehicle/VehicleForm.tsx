@@ -17,7 +17,10 @@ export function VehicleForm () {
   const { methods, onSubmit } = useEntityValidationForm({
     handleSubmit: (vehicle) => dispatch(saveVehicleSuccess(vehicle)),
     entitySelector: selectSavedVehicle,
-    schema: VehicleSchema
+    schema: VehicleSchema,
+    onErrorSubmit (errors, data) {
+      console.error("Fehler beim Speichern des Fahrzeugs:", errors, data);
+    },
   });
   const type = methods.watch("type");
 

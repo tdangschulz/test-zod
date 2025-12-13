@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useMemo, useRef } from "react";
-import { useForm, type FieldValues } from "react-hook-form";
+import { useForm, type FieldErrors, type FieldValues } from "react-hook-form";
 import { useSelector } from "react-redux";
 import type { z } from "zod";
 
@@ -14,6 +14,7 @@ export function useEntityValidationForm<
   schema: TSchema;
   entitySelector: (state: AnyState) => TEntity | null;
   handleSubmit: (entity: TEntity) => void;
+  onErrorSubmit: (errors: FieldErrors<TFormValues>, data: TEntity | undefined) => void;
 }) {
   const rawEntity = useSelector(params.entitySelector);
 
@@ -61,8 +62,8 @@ export function useEntityValidationForm<
       params.handleSubmit(parsed.data);
     },
     (errors) => {
-      console.log("❌ submit blocked by validation", errors);
-      console.log("values", methods.getValues());
+      const parsed = params.schema.safeParse(methods.getValues());
+      params.onErrorSubmit(errors, parsed.data);
     }
   );
 
