@@ -1,6 +1,7 @@
 import { useFormContext, useWatch } from "react-hook-form";
 import { type VehicleFormValues } from "../../schemas/vehicleUnion.schema";
 import { MotorFields } from "./MotorFields";
+import { VehicleInput } from "../Input";
 
 export function BaseVehicleFields () {
   const {
@@ -8,7 +9,6 @@ export function BaseVehicleFields () {
     control,
     formState: { errors },
   } = useFormContext<VehicleFormValues>();
-
 
 
   const type = useWatch({ control, name: "type" });
@@ -27,18 +27,15 @@ export function BaseVehicleFields () {
       </label>
 
       {hasMotor && (
-        <fieldset style={{ border: "1px solid #ddd", padding: 8, marginTop: 8 }}>
-          <legend>Motor</legend>
-          <MotorFields />
-          {/* bei nested errors lieber direkt im MotorFields anzeigen */}
-        </fieldset>
+        <MotorFields />
       )}
 
-      <label>
-        Kennzeichen
-        <input {...register("licenseplate")} />
-        {errors.licenseplate && <p>{errors.licenseplate.message as string}</p>}
-      </label>
+      <VehicleInput
+        name="licenseplate"
+        label="Kennzeichen"
+        type="text"
+        registerOptions={{ valueAsNumber: true }}
+      />
     </>
   );
 }
