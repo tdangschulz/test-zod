@@ -12,7 +12,7 @@ export const PkwExtrasSchema = BaseVehicleSchema.extend(
   schemaFor<PkwExtras>()({
     type: z.literal("pkw"),
     engine: MotorSchema,
-    sitzplaetze: z.number().min(1, { message: "Mindestens 1 Sitzplatz erforderlich" }),
+    seats: z.number().min(1, { message: "Mindestens 1 Sitzplatz erforderlich" }),
   }).shape
 );
 

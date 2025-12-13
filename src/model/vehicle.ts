@@ -42,7 +42,7 @@ export interface Truck extends IVehicle {
 
 export interface Car extends IVehicle {
   type: "pkw";
-  sitzplaetze: number;
+  seats: number;
   engine: Engine;
 }
 

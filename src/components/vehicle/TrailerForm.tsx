@@ -1,20 +1,14 @@
-import { useFormContext } from "react-hook-form";
-import type { VehicleFormValues } from "../../schemas/vehicleUnion.schema";
+import { VehicleInput } from "../Input";
 
-export function TrailerFields() {
-  const { register, getFieldState, formState } =
-    useFormContext<VehicleFormValues>();
-
-  const weight = getFieldState("zulGesamtgewichtKg", formState);
+export function TrailerFields () {
 
   return (
-    <label>
-      Zulässiges Gesamtgewicht (kg)
-      <input
-        type="number"
-        {...register("zulGesamtgewichtKg", { valueAsNumber: true })}
-      />
-      {weight.error && <p>{weight.error.message}</p>}
-    </label>
+
+    <VehicleInput
+      name="zulGesamtgewichtKg"
+      label="Hubraum (ccm)"
+      type="number"
+      registerOptions={{ valueAsNumber: true }}
+    />
   );
 }
