@@ -1,7 +1,6 @@
 // src/schemas/vehicle.schema.ts
 import type { ZodType } from "zod";
 import { z } from "zod";
-
 import type { IVehicle } from "../../model/vehicle";
 import { PkwSchema } from "./car.schema";
 import { TrailerSchema } from "./trailer.schema";

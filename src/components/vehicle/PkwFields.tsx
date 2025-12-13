@@ -1,4 +1,4 @@
-import { VehicleInput } from "../Input";
+import { VehicleInput } from "../InputValidation";
 
 export function PkwFields () {
 
