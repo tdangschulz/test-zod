@@ -1,12 +1,24 @@
 import { FormProvider } from "react-hook-form";
-import { useVehicleForm } from "../../forms/vehicle/useVehicleForm";
+import { useEntityValidationForm } from "../../forms/vehicle/useEntityValidationForm";
 import { BaseVehicleFields } from "./BaseVehicleFields";
 import { TruckFields } from "./LkwFields";
 import { PkwFields } from "./PkwFields";
 import { TrailerFields } from "./TrailerForm";
+import type { AppDispatch } from "../../store/store";
+import { useDispatch } from "react-redux";
+import { saveVehicleSuccess } from "../../store/vehicle/vehicleSlice";
+import { selectSavedVehicle } from "../../store/vehicle/vehicleSelectors";
+import { VehicleSchema } from "../../schemas/vehicleUnion.schema";
 
 export function VehicleForm () {
-  const { methods, onSubmit } = useVehicleForm();
+
+  const dispatch = useDispatch<AppDispatch>();
+
+  const { methods, onSubmit } = useEntityValidationForm({
+    handleSubmit: (vehicle) => dispatch(saveVehicleSuccess(vehicle)),
+    entitySelector: selectSavedVehicle,
+    schema: VehicleSchema
+  });
   const type = methods.watch("type");
 
   return (

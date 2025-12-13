@@ -8,7 +8,7 @@ const EquipmentSchema = schemaFor<IVehicle["equipments"][number]>()({
   id: z.string().min(1, { message: "Sensor-ID ist Pflicht" }),
   typ: z.string().min(1, { message: "Sensortyp ist Pflicht" }),
   prNumber: z.string().min(1, { message: "Einheit ist Pflicht" }),
-  amount: z.number().min(0, { message: "Min darf nicht negativ sein" }),
+  amount: z.number().min(0, { message: "Die Anzahl darf nicht negativ sein" }),
 });
 
 
@@ -22,6 +22,7 @@ export const BaseVehicleSchema = schemaFor<IVehicle>()({
   licenseplate: z.string().min(1, { message: "Kennzeichen ist Pflicht" }),
   manufacturer: ManufacturerSchema,
   equipments: z
-    .array(EquipmentSchema)
+    .array(EquipmentSchema).optional()
+    .default([]),
 })
 

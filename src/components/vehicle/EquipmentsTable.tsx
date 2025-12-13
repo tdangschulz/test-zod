@@ -14,7 +14,7 @@ const emptySensor = () => ({
 export function EquipmentsTable () {
   const { control } = useFormContext<VehicleFormValues>();
 
-  const { fields, append, remove } = useFieldArray({
+  const { fields: equipments, append, remove } = useFieldArray({
     control,
     name: "equipments",
   });
@@ -36,7 +36,7 @@ export function EquipmentsTable () {
           </thead>
 
           <tbody>
-            {fields.map((row, index) => {
+            {equipments.map((row, index) => {
               return (
                 <tr key={row.id}>
                   <td>
