@@ -35,7 +35,6 @@ export function BaseVehicleFields () {
         name="licenseplate"
         label="Kennzeichen"
         type="text"
-        registerOptions={{ valueAsNumber: true }}
       />
 
       <fieldset style={{ border: "1px solid #ddd", padding: 8, marginTop: 8 }}>

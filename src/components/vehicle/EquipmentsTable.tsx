@@ -7,9 +7,8 @@ import { VehicleInput } from "../Input";
 const emptySensor = () => ({
   id: "",
   typ: "",
-  einheit: "",
-  min: 0,
-  max: 0,
+  prNumber: "",
+  amount: 0,
 });
 
 export function EquipmentsTable () {
@@ -30,9 +29,8 @@ export function EquipmentsTable () {
             <tr>
               <th align="left">ID</th>
               <th align="left">Typ</th>
-              <th align="left">Einheit</th>
-              <th align="left">Min</th>
-              <th align="left">Max</th>
+              <th align="left">Pr. Nummer</th>
+              <th align="left">Anzahl</th>
               <th />
             </tr>
           </thead>
@@ -50,15 +48,11 @@ export function EquipmentsTable () {
                   </td>
 
                   <td>
-                    <VehicleInput name={`equipments.${index}.einheit`} type="number"/>
+                    <VehicleInput name={`equipments.${index}.prNumber`} type="text"/>
                   </td>
 
                   <td>
-                    <VehicleInput name={`equipments.${index}.min`} type="number"/>
-                  </td>
-
-                  <td>
-                    <VehicleInput name={`equipments.${index}.max`} type="number"/>
+                    <VehicleInput name={`equipments.${index}.amount`} type="number" registerOptions={{valueAsNumber: true}}/>
                   </td>
 
                   <td>

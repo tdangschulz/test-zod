@@ -4,12 +4,11 @@ import { schemaFor } from "../validationHelper";
 import type { IVehicle } from "../../model/vehicle";
 
 
-const SensorSchema = schemaFor<IVehicle["equipments"][number]>()({
+const EquipmentSchema = schemaFor<IVehicle["equipments"][number]>()({
   id: z.string().min(1, { message: "Sensor-ID ist Pflicht" }),
   typ: z.string().min(1, { message: "Sensortyp ist Pflicht" }),
-  einheit: z.string().min(1, { message: "Einheit ist Pflicht" }),
-  min: z.number().min(0, { message: "Min darf nicht negativ sein" }),
-  max: z.number().min(0, { message: "Max darf nicht negativ sein" }),
+  prNumber: z.string().min(1, { message: "Einheit ist Pflicht" }),
+  amount: z.number().min(0, { message: "Min darf nicht negativ sein" }),
 });
 
 
@@ -23,7 +22,7 @@ export const BaseVehicleSchema = schemaFor<IVehicle>()({
   licenseplate: z.string().min(1, { message: "Kennzeichen ist Pflicht" }),
   manufacturer: ManufacturerSchema,
   equipments: z
-    .array(SensorSchema)
+    .array(EquipmentSchema)
     .min(1, { message: "Mindestens ein Sensor ist erforderlich" }),
 });
 

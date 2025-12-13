@@ -7,9 +7,8 @@ export interface Manufacturer {
 export interface Equipment {
   id: string;
   typ: string;
-  einheit: string;
-  min: number;
-  max: number;
+  prNumber: string;
+  amount: number;
 }
 
 export interface Engine {
