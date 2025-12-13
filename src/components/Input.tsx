@@ -24,7 +24,7 @@ export function RHFInput<T extends FieldValues, P extends FieldPath<T>>(
 
   return (
     <label>
-      {label ?? String(name)}
+      {label ?? ''}
       <input type={type} {...register(name, registerOptions)} {...inputProps} />
       {state.error && <p>{state.error.message}</p>}
     </label>

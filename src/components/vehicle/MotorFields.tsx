@@ -1,5 +1,4 @@
 import { VehicleInput } from "../Input";
-import { EngineSensorsTable } from "./EngineSensorsTable";
 
 
 export function MotorFields() {
@@ -28,7 +27,7 @@ export function MotorFields() {
         registerOptions={{ valueAsNumber: true }}
       />
 
-     <EngineSensorsTable />
+   
     </fieldset>
   );
 }

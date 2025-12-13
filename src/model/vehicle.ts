@@ -4,7 +4,7 @@ export interface Manufacturer {
   land: string;
 }
 
-export interface MotorSensor {
+export interface Equipment {
   id: string;
   typ: string;
   einheit: string;
@@ -16,7 +16,6 @@ export interface Engine {
   typ: string;
   powerKw: number;
   hubraumCcm: number;
-  sensoren: MotorSensor[];
 }
 
 
@@ -24,7 +23,7 @@ export interface IVehicle {
   type: "lkw" | "pkw" | "trailer";
   licenseplate: string;
   manufacturer: Manufacturer;
-
+  equipments: Equipment[];
 }
 
 export interface Trailer extends IVehicle {

@@ -1,25 +1,18 @@
-import { useFormContext } from "react-hook-form";
-import type { VehicleFormValues } from "../../schemas/vehicleUnion.schema";
+import { VehicleInput } from "../Input";
 
-export function TruckFields() {
-  const { register, getFieldState, formState } = useFormContext<VehicleFormValues>();
-
-  const ladegewichtState = getFieldState("ladegewicht", formState);
-  const achsenState = getFieldState("achsen", formState);
+export function TruckFields () {
 
   return (
     <>
-      <label>
-        Ladegewicht (kg)
-        <input type="number" {...register("ladegewicht", { valueAsNumber: true })} />
-        {ladegewichtState.error && <p>{ladegewichtState.error.message}</p>}
-      </label>
+      <VehicleInput
+        name="ladegewicht"
+        label="Ladegewicht (kg)"
+      />
 
-      <label>
-        Achsen
-        <input type="number" {...register("achsen", { valueAsNumber: true })} />
-        {achsenState.error && <p>{achsenState.error.message}</p>}
-      </label>
+      <VehicleInput
+        name="achsen"
+        label="Anzahl Achsen"
+      />
     </>
   );
 }

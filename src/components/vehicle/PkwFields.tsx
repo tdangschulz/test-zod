@@ -1,15 +1,15 @@
 import { VehicleInput } from "../Input";
 
-export function PkwFields() {
+export function PkwFields () {
 
   return (
     <>
-          <VehicleInput
-      name="seats"
-      label="Anzahlsitze"
-      type="number"
-      registerOptions={{ valueAsNumber: true }}
-    />
+      <VehicleInput
+        name="seats"
+        label="Anzahlsitze"
+        type="number"
+        registerOptions={{ valueAsNumber: true }}
+      />
     </>
   );
 }

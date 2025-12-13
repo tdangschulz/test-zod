@@ -2,6 +2,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 import { type VehicleFormValues } from "../../schemas/vehicleUnion.schema";
 import { MotorFields } from "./MotorFields";
 import { VehicleInput } from "../Input";
+import { EquipmentsTable } from "./EquipmentsTable";
 
 export function BaseVehicleFields () {
   const {
@@ -37,7 +38,7 @@ export function BaseVehicleFields () {
         registerOptions={{ valueAsNumber: true }}
       />
 
-            <fieldset style={{ border: "1px solid #ddd", padding: 8, marginTop: 8 }}>
+      <fieldset style={{ border: "1px solid #ddd", padding: 8, marginTop: 8 }}>
         <legend>Hersteller</legend>
 
         <VehicleInput
@@ -49,7 +50,11 @@ export function BaseVehicleFields () {
           name="manufacturer.land"
           label="Land"
         />
+
       </fieldset>
+
+      <EquipmentsTable />
+
     </>
   );
 }
