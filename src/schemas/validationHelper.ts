@@ -7,3 +7,6 @@ type ZodShape<T> = {
 export function schemaFor<T> () {
   return <S extends ZodShape<T>> (shape: S) => z.object(shape).strict();
 }
+
+
+export const numberProcessor = (val: number | null | undefined) => (Number.isNaN(val) ? undefined : val);
