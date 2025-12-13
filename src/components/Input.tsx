@@ -2,7 +2,7 @@
 import * as React from "react";
 import { useFormContext } from "react-hook-form";
 import type { FieldPath, FieldValues, RegisterOptions } from "react-hook-form";
-import type { VehicleFormValues } from "../schemas/vehicleUnion.schema";
+import type { VehicleFormValues } from "../schemas/vehicle/vehicleUnion.schema";
 
 
 

@@ -1,4 +1,3 @@
-// src/schemas/schemaFor.ts
 import { z } from "zod";
 
 type ZodShape<T> = {

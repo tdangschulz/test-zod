@@ -4,7 +4,7 @@ import { schemaFor } from "../validationHelper";
 import { BaseVehicleSchema } from "./vehicle.schema";
 import type { IVehicle, Car } from "../../model/vehicle";
 import { MotorSchema } from "./motor.schema";
-import { requireEngineFieldWhenEquipment } from "./requireEngineValueWhenEquipment";
+import { requireEngineFieldWhenEquipment } from "./refineRules/requireEngineValueWhenEquipment";
 
 type PkwExtras = Omit<Car, keyof IVehicle>;
 

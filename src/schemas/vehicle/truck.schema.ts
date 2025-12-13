@@ -4,7 +4,7 @@ import { schemaFor } from "../validationHelper";
 import { BaseVehicleSchema } from "./vehicle.schema";
 import type { IVehicle, Truck } from "../../model/vehicle";
 import { MotorSchema } from "./motor.schema";
-import { requireEngineFieldWhenEquipment } from "./requireEngineValueWhenEquipment";
+import { requireEngineFieldWhenEquipment } from "./refineRules/requireEngineValueWhenEquipment";
 
 // Nur die Lkw-spezifischen Felder (alles, was NICHT in BaseVehicle ist)
 type TruckExtras = Omit<Truck, keyof IVehicle>;

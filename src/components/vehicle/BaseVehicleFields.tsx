@@ -1,5 +1,5 @@
 import { useFormContext, useWatch } from "react-hook-form";
-import { type VehicleFormValues } from "../../schemas/vehicleUnion.schema";
+import { type VehicleFormValues } from "../../schemas/vehicle/vehicleUnion.schema";
 import { MotorFields } from "./MotorFields";
 import { VehicleInput } from "../Input";
 import { EquipmentsTable } from "./EquipmentsTable";

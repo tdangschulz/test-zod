@@ -2,10 +2,10 @@
 import type { ZodType } from "zod";
 import { z } from "zod";
 
-import type { IVehicle } from "../model/vehicle";
-import { PkwSchema } from "./vehicle/car.schema";
-import { TrailerSchema } from "./vehicle/trailer.schema";
-import { TruckSchema } from "./vehicle/truck.schema";
+import type { IVehicle } from "../../model/vehicle";
+import { PkwSchema } from "./car.schema";
+import { TrailerSchema } from "./trailer.schema";
+import { TruckSchema } from "./truck.schema";
 
 export const VehicleSchema =
   z.discriminatedUnion("type", [TruckSchema, PkwSchema, TrailerSchema]) satisfies ZodType<IVehicle>;

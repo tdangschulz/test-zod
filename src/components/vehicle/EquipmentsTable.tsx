@@ -1,6 +1,6 @@
 // src/components/vehicle/EngineSensorsTable.tsx
 import { useFieldArray, useFormContext } from "react-hook-form";
-import type { VehicleFormValues } from "../../schemas/vehicleUnion.schema";
+import type { VehicleFormValues } from "../../schemas/vehicle/vehicleUnion.schema";
 import { VehicleInput } from "../Input";
 
 

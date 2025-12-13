@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Engine, Equipment } from "../../model/vehicle";
+import type { Engine, Equipment } from "../../../model/vehicle";
 
 type WithEngineAndEquipments = {
   engine: Engine;

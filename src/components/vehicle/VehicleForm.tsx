@@ -1,5 +1,5 @@
 import { FormProvider } from "react-hook-form";
-import { useEntityValidationForm } from "../../forms/vehicle/useEntityValidationForm";
+import { useEntityValidationForm } from "../../forms/useEntityValidationForm";
 import { BaseVehicleFields } from "./BaseVehicleFields";
 import { TruckFields } from "./LkwFields";
 import { PkwFields } from "./PkwFields";
@@ -8,7 +8,7 @@ import type { AppDispatch } from "../../store/store";
 import { useDispatch } from "react-redux";
 import { saveVehicleSuccess } from "../../store/vehicle/vehicleSlice";
 import { selectSavedVehicle } from "../../store/vehicle/vehicleSelectors";
-import { VehicleSchema } from "../../schemas/vehicleUnion.schema";
+import { VehicleSchema } from "../../schemas/vehicle/vehicleUnion.schema";
 
 export function VehicleForm () {
 
