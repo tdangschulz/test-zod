@@ -15,6 +15,7 @@ export interface Engine {
   typ: string;
   powerKw: number;
   hubraumCcm: number;
+  wltp?: number;
 }
 
 

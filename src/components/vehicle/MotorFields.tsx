@@ -27,6 +27,12 @@ export function MotorFields() {
         registerOptions={{ valueAsNumber: true }}
       />
 
+      <VehicleInput
+        name="engine.wltp"
+        label="WLTP"
+        type="number"
+        registerOptions={{ valueAsNumber: true }}
+      />
    
     </fieldset>
   );

@@ -16,5 +16,8 @@ export const MotorSchema = schemaFor<Engine>()({
   hubraumCcm: z
     .number()
     .min(100, { message: "Hubraum muss mindestens 100 ccm sein" }),
-
-});
+  wltp: z.preprocess(
+    (val) => (Number.isNaN(val) ? undefined : val),
+    z.number().min(1, { message: "WLTP muss größer 0 sein" }).optional()
+  ),
+})

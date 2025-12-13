@@ -4,6 +4,7 @@ import { schemaFor } from "../validationHelper";
 import { BaseVehicleSchema } from "./baseVehicle.schema";
 import type { IVehicle, Car } from "../../model/vehicle";
 import { MotorSchema } from "./motor.schema";
+import { requireEngineFieldWhenEquipment } from "./requireEngineValueWhenEquipment";
 
 type PkwExtras = Omit<Car, keyof IVehicle>;
 
@@ -17,4 +18,4 @@ export const PkwExtrasSchema = BaseVehicleSchema.extend(
 );
 
 
-export const PkwSchema = BaseVehicleSchema.extend(PkwExtrasSchema.shape);
+export const PkwSchema = BaseVehicleSchema.extend(PkwExtrasSchema.shape).superRefine(requireEngineFieldWhenEquipment);

@@ -23,6 +23,5 @@ export const BaseVehicleSchema = schemaFor<IVehicle>()({
   manufacturer: ManufacturerSchema,
   equipments: z
     .array(EquipmentSchema)
-    .min(1, { message: "Mindestens ein Sensor ist erforderlich" }),
-});
+})
 

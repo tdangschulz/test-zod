@@ -11,7 +11,7 @@ export function VehicleForm () {
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={onSubmit} style={{ display: "grid", gap: 12, maxWidth: 400 }}>
+      <form onSubmit={onSubmit} style={{ display: "grid", gap: 12, maxWidth: 400, width: 400 }}>
         <h1>Fahrzeug erfassen</h1>
 
         <BaseVehicleFields />

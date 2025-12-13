@@ -4,11 +4,12 @@ import { schemaFor } from "../validationHelper";
 import { BaseVehicleSchema } from "./baseVehicle.schema";
 import type { IVehicle, Truck } from "../../model/vehicle";
 import { MotorSchema } from "./motor.schema";
+import { requireEngineFieldWhenEquipment } from "./requireEngineValueWhenEquipment";
 
 // Nur die Lkw-spezifischen Felder (alles, was NICHT in BaseVehicle ist)
-type LkwExtras = Omit<Truck, keyof IVehicle>;
+type TruckExtras = Omit<Truck, keyof IVehicle>;
 
-const LkwExtrasSchema = schemaFor<LkwExtras>()({
+const LkwExtrasSchema = schemaFor<TruckExtras>()({
   type: z.literal("lkw"),
   engine: MotorSchema,
   ladegewicht: z
@@ -29,7 +30,7 @@ export const LkwSchema = BaseVehicleSchema.extend(LkwExtrasSchema.shape).superRe
       });
     }
   }
-);
+).superRefine(requireEngineFieldWhenEquipment);
 
 
 // Optional zusätzlich: sicherstellen, dass das Schema wirklich Lkw validiert:
