@@ -1,15 +1,24 @@
 // src/components/vehicle/MotorFields.tsx
 import { useFormContext } from "react-hook-form";
-import type { Vehicle } from "../../model/vehicle";
+import type { VehicleFormValues } from "../../schemas/vehicleUnion.schema";
 
 export function MotorFields() {
-  const {
-    register,
-    formState: { errors },
-  } = useFormContext<Vehicle>();
+  const { register, getFieldState, formState } =
+    useFormContext<VehicleFormValues>();
 
-  const motorErrors = errors.engine ?? {};
-  const sensorErrors = (motorErrors.sensoren ?? []) as any[];
+  const eTyp = getFieldState("engine.typ", formState);
+  const ePowerKw = getFieldState("engine.powerKw", formState);
+  const eHubraum = getFieldState("engine.hubraumCcm", formState);
+
+  const mName = getFieldState("engine.manufacturer.name", formState);
+  const mLand = getFieldState("engine.manufacturer.land", formState);
+
+  // Beispiel: Sensor Index 0
+  const sId = getFieldState("engine.sensoren.0.id", formState);
+  const sTyp = getFieldState("engine.sensoren.0.typ", formState);
+  const sEinheit = getFieldState("engine.sensoren.0.einheit", formState);
+  const sMin = getFieldState("engine.sensoren.0.min", formState);
+  const sMax = getFieldState("engine.sensoren.0.max", formState);
 
   return (
     <fieldset style={{ border: "1px solid #ccc", padding: 8, marginTop: 8 }}>
@@ -18,7 +27,7 @@ export function MotorFields() {
       <label>
         Motortyp
         <input {...register("engine.typ")} />
-        {motorErrors.typ && <p>{motorErrors.typ.message as string}</p>}
+        {eTyp.error && <p>{eTyp.error.message}</p>}
       </label>
 
       <label>
@@ -27,9 +36,7 @@ export function MotorFields() {
           type="number"
           {...register("engine.powerKw", { valueAsNumber: true })}
         />
-        {motorErrors.powerKw && (
-          <p>{motorErrors.powerKw.message as string}</p>
-        )}
+        {ePowerKw.error && <p>{ePowerKw.error.message}</p>}
       </label>
 
       <label>
@@ -38,9 +45,7 @@ export function MotorFields() {
           type="number"
           {...register("engine.hubraumCcm", { valueAsNumber: true })}
         />
-        {motorErrors.hubraumCcm && (
-          <p>{motorErrors.hubraumCcm.message as string}</p>
-        )}
+        {eHubraum.error && <p>{eHubraum.error.message}</p>}
       </label>
 
       <fieldset style={{ border: "1px solid #ddd", padding: 8, marginTop: 8 }}>
@@ -48,18 +53,14 @@ export function MotorFields() {
 
         <label>
           Name
-          <input {...register("engine.manufacturer")} />
-          {motorErrors.manufacturer?.name && (
-            <p>{motorErrors.manufacturer.name.message as string}</p>
-          )}
+          <input {...register("engine.manufacturer.name")} />
+          {mName.error && <p>{mName.error.message}</p>}
         </label>
 
         <label>
           Land
           <input {...register("engine.manufacturer.land")} />
-          {motorErrors.manufacturer?.land && (
-            <p>{motorErrors.manufacturer.land.message as string}</p>
-          )}
+          {mLand.error && <p>{mLand.error.message}</p>}
         </label>
       </fieldset>
 
@@ -69,23 +70,19 @@ export function MotorFields() {
         <label>
           Sensor-ID
           <input {...register("engine.sensoren.0.id")} />
-          {sensorErrors[0]?.id && <p>{sensorErrors[0].id.message as string}</p>}
+          {sId.error && <p>{sId.error.message}</p>}
         </label>
 
         <label>
           Typ
           <input {...register("engine.sensoren.0.typ")} />
-          {sensorErrors[0]?.typ && (
-            <p>{sensorErrors[0].typ.message as string}</p>
-          )}
+          {sTyp.error && <p>{sTyp.error.message}</p>}
         </label>
 
         <label>
           Einheit
           <input {...register("engine.sensoren.0.einheit")} />
-          {sensorErrors[0]?.einheit && (
-            <p>{sensorErrors[0].einheit.message as string}</p>
-          )}
+          {sEinheit.error && <p>{sEinheit.error.message}</p>}
         </label>
 
         <label>
@@ -94,9 +91,7 @@ export function MotorFields() {
             type="number"
             {...register("engine.sensoren.0.min", { valueAsNumber: true })}
           />
-          {sensorErrors[0]?.min && (
-            <p>{sensorErrors[0].min.message as string}</p>
-          )}
+          {sMin.error && <p>{sMin.error.message}</p>}
         </label>
 
         <label>
@@ -105,9 +100,7 @@ export function MotorFields() {
             type="number"
             {...register("engine.sensoren.0.max", { valueAsNumber: true })}
           />
-          {sensorErrors[0]?.max && (
-            <p>{sensorErrors[0].max.message as string}</p>
-          )}
+          {sMax.error && <p>{sMax.error.message}</p>}
         </label>
       </fieldset>
     </fieldset>

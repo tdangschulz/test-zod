@@ -61,10 +61,17 @@ export function useVehicleForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [type]);
 
-  const onSubmit = methods.handleSubmit((values) => {
-    // optional: VehicleSchema.parse(values) wäre hier redundant, Resolver hat schon validiert
+const onSubmit = methods.handleSubmit(
+  (values) => {
+    console.log("✅ submit values", values);
     dispatch(saveVehicleSuccess(values));
-  });
-
+  },
+  (errors) => {
+    console.log("❌ submit blocked by validation", errors);
+    console.log("isValid", methods.formState.isValid);
+    console.log("isSubmitting", methods.formState.isSubmitting);
+    console.log("values", methods.getValues());
+  }
+);
   return { methods, onSubmit };
 }

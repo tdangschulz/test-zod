@@ -1,6 +1,6 @@
 // src/schemas/vehicle/motor.schema.ts
 import { z } from "zod";
-import { schemaFor } from "../schemaFor";
+import { schemaFor } from "../validationHelper";
 import type { Engine } from "../../model/vehicle";
 
 /* ───────────────── Hersteller ───────────────── */

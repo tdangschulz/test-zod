@@ -1,12 +1,10 @@
 // src/schemas/vehicle/baseVehicle.schema.ts
 import { z } from "zod";
-import { schemaFor } from "../schemaFor";
-import { MotorSchema } from "./motor.schema";
+import { schemaFor } from "../validationHelper";
 import type { IVehicle } from "../../model/vehicle";
 
 export const BaseVehicleSchema = schemaFor<IVehicle>()({
-  type: z.enum(["lkw", "pkw"], { error: "Ungültiger Fahrzeugtyp" }),
-  engine: MotorSchema,
+  type: z.enum(["lkw", "pkw", "trailer"], { error: "Ungültiger Fahrzeugtyp" }),
   licenseplate: z.string().min(1, { message: "Kennzeichen ist Pflicht" }),
 });
 

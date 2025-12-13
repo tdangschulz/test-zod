@@ -1,10 +1,11 @@
 import { FormProvider } from "react-hook-form";
 import { useVehicleForm } from "../../forms/vehicle/useVehicleForm";
 import { BaseVehicleFields } from "./BaseVehicleFields";
-import { LkwFields } from "./LkwFields";
+import { TruckFields } from "./LkwFields";
 import { PkwFields } from "./PkwFields";
+import { TrailerFields } from "./TrailerForm";
 
-export function VehicleForm() {
+export function VehicleForm () {
   const { methods, onSubmit } = useVehicleForm();
   const type = methods.watch("type");
 
@@ -15,9 +16,9 @@ export function VehicleForm() {
 
         <BaseVehicleFields />
 
-        {type === "lkw" && <LkwFields />}
+        {type === "lkw" && <TruckFields />}
         {type === "pkw" && <PkwFields />}
-
+        {type === "trailer" && <TrailerFields />}
 
         <button type="submit">
           Speichern

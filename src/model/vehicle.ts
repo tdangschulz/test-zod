@@ -20,23 +20,30 @@ export interface Engine {
   sensoren: MotorSensor[];
 }
 
-// vehicle.types.ts
 
 export interface IVehicle {
-  type: "lkw" | "pkw";
+  type: "lkw" | "pkw" | "trailer";
   licenseplate: string;
-  engine: Engine;
 }
+
+export interface Trailer extends IVehicle {
+  type: "trailer";
+  zulGesamtgewichtKg: number;
+};
+
 
 export interface Truck extends IVehicle {
   type: "lkw";
   ladegewicht: number;
   achsen: number;
+  engine: Engine;
+
 }
 
 export interface Car extends IVehicle {
   type: "pkw";
   sitzplaetze: number;
+  engine: Engine;
 }
 
-export type Vehicle = Truck | Car;
+export type Vehicle = Truck | Car | Trailer;
