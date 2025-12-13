@@ -5,7 +5,7 @@ import { LkwFields } from "./LkwFields";
 import { PkwFields } from "./PkwFields";
 
 export function VehicleForm() {
-  const { methods, onSubmit, onSaveDraft } = useVehicleForm();
+  const { methods, onSubmit } = useVehicleForm();
   const type = methods.watch("type");
 
   return (
@@ -18,9 +18,7 @@ export function VehicleForm() {
         {type === "lkw" && <LkwFields />}
         {type === "pkw" && <PkwFields />}
 
-        <button type="button" onClick={onSaveDraft}>
-          Entwurf speichern
-        </button>
+
         <button type="submit">
           Speichern
         </button>

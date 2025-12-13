@@ -1,8 +1,8 @@
 import { useFormContext } from "react-hook-form";
-import type { VehicleLkw } from "../../schemas/vehicleUnion.schema";
+import type { Truck } from "../../model/vehicle";
 
 export function LkwFields() {
-  const { register, formState: { errors } } = useFormContext<VehicleLkw>();
+  const { register, formState: { errors } } = useFormContext<Truck>();
 
   return (
     <>

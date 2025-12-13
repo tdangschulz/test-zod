@@ -1,11 +1,16 @@
+// src/schemas/vehicle/pkw.schema.ts
 import { z } from "zod";
+import { schemaFor } from "../schemaFor";
 import { BaseVehicleSchema } from "./baseVehicle.schema";
+import type { IVehicle, Car } from "../../model/vehicle";
 
-export const PkwSchema = BaseVehicleSchema.extend({
-    type: z.literal("pkw"),
-    sitzplaetze: z
-        .number({ error: "Sitzplätze müssen eine Zahl sein" })
-        .min(1, { error: "Mindestens 1 Sitzplatz erforderlich" })
+type PkwExtras = Omit<Car, keyof IVehicle>;
+
+const PkwExtrasSchema = schemaFor<PkwExtras>()({
+  type: z.literal("pkw"),
+  sitzplaetze: z
+    .number({ error: "Sitzplätze müssen eine Zahl sein" })
+    .min(1, { message: "Mindestens 1 Sitzplatz erforderlich" }),
 });
 
-export type Pkw = z.infer<typeof PkwSchema>;
+export const PkwSchema = BaseVehicleSchema.extend(PkwExtrasSchema.shape);

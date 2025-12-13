@@ -12,31 +12,31 @@ export interface MotorSensor {
   max: number;
 }
 
-export interface Motor {
+export interface Engine {
   typ: string;
-  leistungKw: number;
+  powerKw: number;
   hubraumCcm: number;
-  hersteller: MotorHersteller;
+  manufacturer: MotorHersteller;
   sensoren: MotorSensor[];
 }
 
 // vehicle.types.ts
 
-export interface BaseVehicle {
+export interface IVehicle {
   type: "lkw" | "pkw";
-  kennzeichen: string;
-  motor: Motor;
+  licenseplate: string;
+  engine: Engine;
 }
 
-export interface LkwVehicle extends BaseVehicle {
+export interface Truck extends IVehicle {
   type: "lkw";
   ladegewicht: number;
   achsen: number;
 }
 
-export interface PkwVehicle extends BaseVehicle {
+export interface Car extends IVehicle {
   type: "pkw";
   sitzplaetze: number;
 }
 
-export type Vehicle = LkwVehicle | PkwVehicle;
+export type Vehicle = Truck | Car;
